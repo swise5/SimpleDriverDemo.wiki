@@ -2,7 +2,7 @@ The model framework consists of three distinct packages:
 
 * `objects` - the base entities (agents) which have behaviours. This includes Drivers, Parcels, Vehicles, and Depots.
 * `sim` - the structure which puts the entities into an environment and schedules them to interact with one another.
-* `utilities` - utility code, including static functions which facilitate the partitioning of Parcels into different groups by location or the setup of Drivers at different locations.
+* `utilities` - utility code, including parameter sampling tools and static functions which facilitate the partitioning of Parcels into different groups by location or the setup of Drivers at different locations.
 
 Each of these are extended upon below.
 
@@ -26,7 +26,9 @@ The `sim` package defines the environment within which the agents interact. The 
 
 ## utilities
 
-Some helpful utility functions to offload static functions out of the agents and clean up the code.
+Some helpful utility functions to help model exploration and to offload static functions out of the agents and clean up the code.
 
 * `DepotUtilities.java` - functions to help the Depots break their set of Parcels up into different rounds.
 * `DriverUtilities.java` - functions to setup Drivers in different ways, as well as an enumerated list of possible activities they can have.
+* `ParameterSamplingSpace.java` - a wrapper for a Latin Hypercube object taken from the [SSJ Library](http://simul.iro.umontreal.ca/ssjlab/doc/html/umontreal/iro/lecuyer/hups/LatinHypercube.html "SSJ Library Latin Hypercube object").
+* `SamplingParameter.java` - a helper object for `ParameterSamplingSpace`.
